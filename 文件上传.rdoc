@@ -1,3 +1,5 @@
+定义是实现：
+
 public interface IOssFileService
     {
         [Request(RequestType.Post, "/oss/file/uploadFile")]
