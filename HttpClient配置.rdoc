@@ -20,3 +20,11 @@
 使用默认配置：
    HttpClientSetting.DefaultSetting.SetHeader("Content-Type", "application/json");
    HttpClientSetting.DefaultSetting.SetHeader("Authorization", "token");
+
+使用HttpClientSetting：
+   public class UserService : ChannelFactory<IUserService>, IUserService
+   {
+       public UserService(string uri，HttpClientSetting setting) : base(uri,setting) { }
+       .....
+   }
+   
