@@ -1,0 +1,36 @@
+接口定义：
+
+    /// <summary>
+    /// 用户及登陆
+    /// </summary>
+    public interface IUserService
+    {
+        /// <summary>
+        /// 获取登陆二维码
+        /// </summary>
+        /// <returns></returns>
+        [RequestAttribute(RequestType.Get, "/user/getLoginCode")]
+        Task<LoginCodeDto> GetLoginCode();
+        /// <summary>
+        /// 修改用户信息
+        /// </summary>
+        /// <param name="current"></param>
+        [RequestAttribute(RequestType.Post, "/user/update")]
+        Task<ResultDto> Update(UserInfoDto user);
+    }
+
+接口实现：
+
+    public class UserService : ChannelFactory<IUserService>, IUserService
+    {
+        public UserService(string uri) : base(uri) { }
+
+        public async Task<LoginCodeDto> GetLoginCode()
+        {
+            return await this.Channel.GetLoginCode();
+        }
+        public async Task<ResultDto> Update(UserInfoDto user)
+        {
+            return await this.Channel.Update(user);
+        }
+    }
