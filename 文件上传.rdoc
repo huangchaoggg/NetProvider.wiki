@@ -1,6 +1,6 @@
-定义是实现：
+定义和实现：
 
-public interface IOssFileService
+    public interface IOssFileService
     {
         [Request(RequestType.Post, "/oss/file/uploadFile")]
         Task<List<string>> UploadFile(FileStream stream);
