@@ -20,6 +20,7 @@
     }
 
 如何使用：
+
 1、接口实现：
 
     public class UserService : ChannelFactory<IUserService>, IUserService
