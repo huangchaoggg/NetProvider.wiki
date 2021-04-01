@@ -36,6 +36,6 @@
             return await this.Channel.Update(user);
         }
     }
-2、使用构建器
+2、使用构建器(推荐使用)
 
    IUserService service= ApiServiceCreater.CreateObject<IUserService>("https://www.api.com");
