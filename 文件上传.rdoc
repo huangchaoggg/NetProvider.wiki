@@ -5,12 +5,3 @@
         [FileTransfer("/oss/file/uploadFile")]
         Task<List<string>> UploadFile(FileStream stream);
     }
-    public class OssFileService : ChannelFactory<IOssFileService>, IOssFileService
-    {
-        public OssFileService(string uri) : base(uri) { }
-
-        public async Task<List<string>> UploadFile(FileStream stream)
-        {
-            return await this.Channel.UploadFile(stream);
-        }
-    }
