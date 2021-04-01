@@ -1,28 +1,19 @@
-创建filter：
+创建api接口 filter：
 
-    public class ResposeFilter: IFilter
+    public class ResposeFilter: IMessageFilter
     {
-        public object Filter(object value, Type retType, Parameters parameters, ServiceChannel serviceChannel)
+        public object Filter(MessageFilterContext context)
         {
-            if (retType == typeof(string))
+            if (context.RetType == typeof(string))
                 return value;
-            if (value == null)
+            if (context.NewValue== null)
                 return value;
-            Console.WriteLine(value.ToString());
-        }
-
-        public bool IsFilter(object value)
-        {
-            if (value is string)
-            {
-                return true;
-            }
-            return false;
+            Console.WriteLine(context.NewValue.ToString());
         }
     }
 
-使用filter：
+使用接口filter：
+    HttpClientSetting.DefaultSetting.AddMessageFilter(new ResposeFilter());
 
-    ResposeFilter filter=new ResposeFilter();
-    HttpClientSetting setting=new HttpClientSetting();
-    setting.Filters.add(filter);
+创建异常处理filter：
+    
