@@ -2,7 +2,7 @@
 
     public interface IOssFileService
     {
-        [FileTransfer(RequestType.Post, "/oss/file/uploadFile")]
+        [FileTransfer("/oss/file/uploadFile")]
         Task<List<string>> UploadFile(FileStream stream);
     }
     public class OssFileService : ChannelFactory<IOssFileService>, IOssFileService
